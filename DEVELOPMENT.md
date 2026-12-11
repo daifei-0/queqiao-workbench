@@ -767,6 +767,8 @@ dsh-workbench/
 ├── assets/
 │   ├── shot-hotlist.png        README 2.1 每日热榜截图
 │   ├── shot-viral.png          README 2.1 爆文库截图
+│   ├── shot-ecommerce-ui.jpg       电商商品图工作台实拍界面
+│   └── shot-ecommerce-outputs.jpg  电商套图实测成品展示
 │   ├── shot-topics.png         README 2.1 选题库截图
 │   ├── shot-create.png         README 2.1 创作台截图
 │   ├── shot-mine.png           README 2.1 我的创作截图

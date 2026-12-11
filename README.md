@@ -4,6 +4,12 @@
 
 > 基于开源项目 [wm-1688/dsh-workbench](https://github.com/wm-1688/dsh-workbench) 按 MIT License 二次开发，保留全部 MIT 许可与第三方技能致谢（见 `LICENSE` 与 `SKILLS-CREDITS.md`）。
 
+## 实拍界面与出图效果
+
+![鹊桥创作工作台 · 电商商品图分栏界面](assets/shot-ecommerce-ui.jpg)
+
+![实测生成电商套图：白底主图多角度拼图、尺寸规格参数图与重生成对比](assets/shot-ecommerce-outputs.jpg)
+
 ## 核心功能
 
 - **一键登录鹊桥，自动绑定双分组令牌**
