@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-label="鹊桥 AI">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8faff"/>
+    </linearGradient>
+    <linearGradient id="arch" x1="82" y1="330" x2="430" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06d6f0"/>
+      <stop offset="30%" stop-color="#2563eb"/>
+      <stop offset="62%" stop-color="#a855f7"/>
+      <stop offset="84%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+    <linearGradient id="deck" x1="88" y1="382" x2="424" y2="382" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="45%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#fb3b6e"/>
+    </linearGradient>
+    <linearGradient id="bird" x1="162" y1="168" x2="346" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06d6f0"/>
+      <stop offset="35%" stop-color="#2563eb"/>
+      <stop offset="68%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+    <linearGradient id="pL" x1="174" y1="268" x2="174" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="pM" x1="256" y1="240" x2="256" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9333ea"/><stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="pR" x1="338" y1="268" x2="338" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ec4899"/><stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="6" y="6" width="500" height="500" rx="110" stroke="#e2e8f0" stroke-width="8"/>
+  <path d="M344 108C332 103 319 96 306 96C294 96 286 103 280 112C270 90 250 70 226 62C234 86 244 106 254 120C232 104 206 96 184 96C198 116 218 132 238 140C210 150 182 162 158 176C192 178 228 170 258 158C286 147 308 132 322 117C331 116 338 113 344 108Z" fill="url(#bird)"/>
+  <path d="M174 342V284" stroke="url(#pL)" stroke-width="26" stroke-linecap="round"/>
+  <path d="M256 342V254" stroke="url(#pM)" stroke-width="26" stroke-linecap="round"/>
+  <path d="M338 342V284" stroke="url(#pR)" stroke-width="26" stroke-linecap="round"/>
+  <path d="M92 342C144 206 368 206 420 342" stroke="url(#arch)" stroke-width="42" stroke-linecap="round"/>
+  <path d="M84 390H428" stroke="url(#deck)" stroke-width="34" stroke-linecap="round"/>
+</svg>
