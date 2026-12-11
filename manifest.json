@@ -1,12 +1,12 @@
 {
   "name": "queqiao-workbench",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "releasedAt": "2026-12-11",
   "minDshVersion": "0.2.0",
   "changelog": [
-    "新增全应用热更新机制：一键覆盖更新全部功能模块，自动备份与失败回滚，用户数据零丢失",
-    "新增远程功能权限控制（Feature Flags）：支持动态控制子工作台/模块开关与全局公告下发",
-    "新增国内备用下载镜像（queqiaoaiai.com/downloads/），无法访问 GitHub 的用户亦可无障碍安装与更新"
+    "修复已登录鹊桥账号后顶部仍重复提示登录的问题（正确读取 settings.imageModelKey 绑定状态）",
+    "升级为打开插件自动静默检测并热更新全部应用：发现新版本时自动拉取并刷新生效，无需手动点击",
+    "内置国内备用下载镜像（queqiaoaiai.com/downloads/）与远程功能权限控制（Feature Flags）"
   ],
   "downloadUrls": [
     "https://queqiaoaiai.com/downloads/queqiao-workbench-latest.zip",
