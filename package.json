@@ -1,6 +1,6 @@
 {
   "name": "queqiao-workbench",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "private": true,
   "description": "鹊桥创作工作台 · 公众号与小红书选题→写稿→审稿→排版→AI配图→发布，内置鹊桥AI官方原版接口，填一个Key即用",
   "type": "module",

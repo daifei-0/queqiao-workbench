@@ -1,12 +1,12 @@
 {
   "name": "queqiao-workbench",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "releasedAt": "2026-12-11",
   "minDshVersion": "0.2.0",
   "changelog": [
-    "修复已登录鹊桥账号后顶部仍重复提示登录的问题（正确读取 settings.imageModelKey 绑定状态）",
-    "升级为打开插件自动静默检测并热更新全部应用：发现新版本时自动拉取并刷新生效，无需手动点击",
-    "内置国内备用下载镜像（queqiaoaiai.com/downloads/）与远程功能权限控制（Feature Flags）"
+    "修复电商商品图画廊「↻ 重生成」按钮在未重新上传原图时无效的问题（自动复用该任务原始参考图与比例，一键即可重新出图）",
+    "重做「✏️ 二次编辑」为独立可视化编辑弹窗：预览当前成品图 + 快捷改图标签 + 多行修改指令 + 一键生成修改版",
+    "画廊顶部新增实时操作状态反馈条，所有提交/重生成/编辑/删除动作均有清晰提示"
   ],
   "downloadUrls": [
     "https://queqiaoaiai.com/downloads/queqiao-workbench-latest.zip",
