@@ -495,7 +495,7 @@ python tools/pack.py                               # 打包 → dist/dsh-workben
 
 ---
 
-## 四、API 路由（22 条，全部挂在 `/api/workbench/` 下）
+## 四、API 路由（23 条，全部挂在 `/api/workbench/` 下）
 
 | 路由 | 方法 | 作用 |
 |---|---|---|
@@ -519,6 +519,7 @@ python tools/pack.py                               # 打包 → dist/dsh-workben
 | `/api/workbench/image-jobs` | GET / POST | 生图任务：GET 列表（连资产与用量一起给）/ POST `action:'preview'` 组词、`action:'enqueue'` 入队 |
 | `/api/workbench/image-run` | POST | **起一个后台生成进程**：单张 30–70 秒，不能挂在请求里等；界面轮询任务状态 |
 | `/api/workbench/image-usage` | GET | 计费账本汇总（累计 / 今日 / 按模型） |
+| `/api/workbench/update` | GET / POST | **全应用热更新与远程功能权限**：GET 查版本与 Feature Flags（国内镜像优先→GitHub 降级→本地缓存）；POST `action=check` 强制刷新，`action=apply` 执行带备份回滚的全量热更新 |
 | `/api/workbench/image-assets` | GET / POST | **资产库**（角色/道具/场景）：GET 读全貌；POST `action:'init'` 挂载图库目录、`action:'save'` 把生成物归档 |
 | `/api/workbench/image-series` | GET / POST | **漫画流**：GET 系列（含分镜与产出）；POST `action:'preview'` 试拆、`action:'create'` 建系列并写分镜、`action:'run'` 起跑批进程 |
 
@@ -696,7 +697,7 @@ dsh-workbench/
 ├── package.json              dsh.bundle.patch + dsh.client.platform:web；peer 全 optional
 ├── cordis.patch.yml          insert 一条 {id, name}
 ├── lib/
-│   ├── index.js              node 半：22 条带鉴权的 fetch 路由 + mdToHtml 转换器
+│   ├── index.js              node 半：23 条带鉴权的 fetch 路由 + mdToHtml 转换器
 │   ├── client.template.js    client 半源码（**改这个**）
 │   ├── gzh-rank-summary.json 各赛道实力榜的汇总（gzh-compare.py 的输入）
 │   ├── gzh-deep-stats.json   各分类账号分布统计（gzh-deep.py 的输出）
@@ -752,6 +753,7 @@ dsh-workbench/
 │   ├── catalog-zh.json       369 风格与图型分组的全中文名称映射表（仅用于界面展示）
 │   ├── free_hot.py           免费公开热榜采集器（头条/抖音/百度/微博，无需密钥）
 │   ├── queqiao-login.py      鹊桥 AI 登录与双分组令牌自动复用/创建脚本
+│   ├── hot-update.py         全应用热更新与远程 Feature Flags 引擎（国内镜像→GitHub 容灾 + 备份回滚）
 │   ├── appconfig.py          统一配置读取层（settings 表 → 环境变量 → aws.env → 注册表）
 │   ├── init-settings.py      初始化 settings 表 + 从环境变量/aws.env 迁移已有密钥
 │   ├── ws_path.py            工作区解析（DSH_HOME / 工作区根，其他脚本共用；**Node 侧同规则**）

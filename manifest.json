@@ -1,0 +1,40 @@
+{
+  "name": "queqiao-workbench",
+  "version": "0.2.8",
+  "releasedAt": "2026-12-11",
+  "minDshVersion": "0.2.0",
+  "changelog": [
+    "新增全应用热更新机制：一键覆盖更新全部功能模块，自动备份与失败回滚，用户数据零丢失",
+    "新增远程功能权限控制（Feature Flags）：支持动态控制子工作台/模块开关与全局公告下发",
+    "新增国内备用下载镜像（queqiaoaiai.com/downloads/），无法访问 GitHub 的用户亦可无障碍安装与更新"
+  ],
+  "downloadUrls": [
+    "https://queqiaoaiai.com/downloads/queqiao-workbench-latest.zip",
+    "https://github.com/daifei-0/queqiao-workbench/archive/refs/heads/main.zip"
+  ],
+  "backupDownloadUrl": "https://queqiaoaiai.com/downloads/queqiao-workbench-latest.zip",
+  "githubUrl": "https://github.com/daifei-0/queqiao-workbench",
+  "sha256": "",
+  "features": {
+    "apps": {
+      "gzh": true,
+      "image": true
+    },
+    "modules": {
+      "电商商品图": true,
+      "漫图创作": true,
+      "我的创作": true,
+      "风格库": true,
+      "角色资产库": true,
+      "爆文库": true,
+      "每日热榜": true,
+      "选题库": true,
+      "创作台": true
+    },
+    "capabilities": {
+      "aiSellingPoints": true,
+      "redfoxSource": true
+    },
+    "notice": null
+  }
+}

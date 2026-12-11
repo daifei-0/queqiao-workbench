@@ -27,7 +27,7 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN = os.path.dirname(HERE)
-DIST = os.path.join(os.path.dirname(PLUGIN), "dist")
+DIST = os.path.join(PLUGIN, "dist")
 
 # 进包的目录
 # skills/ 随包分发（2026-11 起改为整包）：装的时候 install.py 直接复制到
@@ -42,7 +42,7 @@ INCLUDE_EXTS = {".md", ".json", ".yml", ".yaml", ".py", ".txt"}
 EXCLUDE_NAMES = {"__pycache__", ".git", ".DS_Store", "node_modules"}
 EXCLUDE_SUFFIX = (".pyc", ".pyo")
 # 根目录里明确不打包的（本地数据 / 调试残留）
-EXCLUDE_ROOT = {"_t.json", "_d.json", ".env", ".jzl.env"}
+EXCLUDE_ROOT = {"_t.json", "_d.json", ".env", ".jzl.env", "aws.env", "install-report.md"}
 # lib/ 里的本地数据快照：装完跑 build.py 会重新生成，
 # 打进去只会让包变大（materials 737KB / xhs-hot 8MB / gzh-hot 435KB）
 EXCLUDE_SNAPSHOTS = {
@@ -143,11 +143,31 @@ def main():
     size = os.path.getsize(out_zip)
     print(f"  ✅ 打包完成：{out_zip}  ({size/1024/1024:.2f} MB)")
 
-    # ④ 校验：zip 里的条目数对不对
+    # ④ 校验：zip 里的条目数对不对 + 生成国内镜像 latest.zip & latest.json（含 SHA256）
+    import hashlib
     with zipfile.ZipFile(out_zip) as z:
         n = len(z.namelist())
         has_docs = any("docs/screenshots/" in x for x in z.namelist())
     print(f"     条目 {n} 个，docs/screenshots 在包内：{'是' if has_docs else '否'}")
+
+    latest_zip = os.path.join(DIST, "queqiao-workbench-latest.zip")
+    shutil.copy2(out_zip, latest_zip)
+    h = hashlib.sha256()
+    with open(latest_zip, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    digest = h.hexdigest().lower()
+
+    mf_src = os.path.join(PLUGIN, "manifest.json")
+    mf = json.load(open(mf_src, encoding="utf-8")) if os.path.isfile(mf_src) else {}
+    mf["version"] = ver
+    mf["sha256"] = digest
+    mf["sizeBytes"] = size
+    latest_json = os.path.join(DIST, "queqiao-workbench-latest.json")
+    with open(latest_json, "w", encoding="utf-8") as f:
+        json.dump(mf, f, ensure_ascii=False, indent=2)
+    print(f"  ✅ 国内镜像包：{latest_zip}  (sha256: {digest[:16]}...)")
+    print(f"  ✅ 国内清单：{latest_json}")
     return 0
 
 
